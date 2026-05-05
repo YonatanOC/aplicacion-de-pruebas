@@ -1,20 +1,32 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
-
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <div class="container">
+    <ion-text class="title">APLICACION DE PRUEBAS</ion-text>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+    <ion-input type="text" fill="outline" color="tertiary" label="Mensaje" label-placement="floating"
+    [(ngModel)]="mensaje" (ionFocus)="clear()"></ion-input>
+    
+    <ion-text>Metodo Echo:</ion-text>
+    <ion-button (click)="pintarMensaje()">Mostrar Mensaje</ion-button>
+
+    <ion-text>Metodo obtenerInfoDispositivo:</ion-text>
+    <ion-button (click)="mostrarInfo()" [disabled]="true">Mostrar Informacion del Sistema</ion-button>
+
+    <ion-text>Metodo mostrarMensaje:</ion-text>
+    <ion-button (click)="mostrarMensaje()" [disabled]="true">Lanzar Mensaje</ion-button>
+
+    <ion-text>Metodo mostrarMensajeToasty:</ion-text>
+    <ion-button (click)="mostrarMensajeToasty()" [disabled]="true">Lanzar Mensaje Toasty</ion-button>
+    
+    <ion-text>Metodo iniciarTareaLarga:</ion-text>
+    <ion-button (click)="arrancar()" [disabled]="isDisabled || true">Iniciar Barra de Progreso</ion-button>
+    
+    @if (showMessage && mensaje) {
+    <div class="mensaje">{{ mensaje }}</div>
+    }
+
+    @if (progresoActual > 0) {
+      <ion-progress-bar [value]="progresoActual / 100" color="success"></ion-progress-bar>
+      <div>Progreso: {{ progresoActual }}%</div>
+    }
   </div>
 </ion-content>
