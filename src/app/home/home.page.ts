@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, NgZone, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IonContent, IonButton, IonText, IonInput, IonProgressBar } from '@ionic/angular/standalone';
 import { FormsModule } from '@angular/forms';
@@ -19,16 +19,17 @@ export class HomePage implements OnInit, OnDestroy {
   listenerHandle: any;
   isDisabled = false;
 
-  constructor(private cdr: ChangeDetectorRef) { }
+  constructor(private ngZone: NgZone) { }
 
   ngOnInit() {
     this.listenerHandle = Test.addListener('onProgreso', (data) => {
-      this.progresoActual = data.porcentaje;
-      if (this.progresoActual >= 100) {
-        this.isDisabled = false;
-      }
+      this.ngZone.run(() => {
+        this.progresoActual = data.porcentaje;
+        if (this.progresoActual >= 100) {
+          this.isDisabled = false;
+        }
+      });
       console.log(`Descarga al: ${this.progresoActual}%`);
-      this.cdr.detectChanges();
     });
   }
 
