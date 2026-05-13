@@ -20,6 +20,9 @@
     <ion-text>Metodo iniciarTareaLarga:</ion-text>
     <ion-button (click)="arrancar()" [disabled]="isDisabled || true">Iniciar Barra de Progreso</ion-button>
     
+    <ion-text>Ejercicio Final</ion-text>
+    <ion-button (click)="alerta()" [disabled]="false">Lanzar Alerta</ion-button>
+    
     @if (showMessage && mensaje) {
     <div class="mensaje">{{ mensaje }}</div>
     }

@@ -71,4 +71,14 @@ export class HomePage implements OnInit, OnDestroy {
     this.isDisabled = true;
     await Test.iniciarTareaLarga();
   }
+
+  async alerta() {
+    const { estado } = await Test.mostrarDialogoConfirmacion({
+      titulo: 'Confirmación',
+      mensaje: '¿Estás seguro de eliminar este elemento?',
+      botonAceptar: 'Sí',
+    });
+
+    console.log(this.TAG, estado);
+  }
 }
