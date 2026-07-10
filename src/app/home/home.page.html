@@ -6,19 +6,19 @@
     [(ngModel)]="mensaje" (ionFocus)="clear()"></ion-input>
     
     <ion-text>Metodo Echo:</ion-text>
-    <ion-button (click)="pintarMensaje()">Mostrar Mensaje</ion-button>
+    <ion-button (click)="pintarMensaje()" [disabled]="disabledBtn1">Mostrar Mensaje</ion-button>
 
     <ion-text>Metodo obtenerInfoDispositivo:</ion-text>
-    <ion-button (click)="mostrarInfo()" [disabled]="true">Mostrar Informacion del Sistema</ion-button>
+    <ion-button (click)="mostrarInfo()" [disabled]="disabledBtn2">Mostrar Informacion del Sistema</ion-button>
 
     <ion-text>Metodo mostrarMensaje:</ion-text>
-    <ion-button (click)="mostrarMensaje()" [disabled]="true">Lanzar Mensaje</ion-button>
+    <ion-button (click)="mostrarMensaje()" [disabled]="disabledBtn3">Lanzar Mensaje</ion-button>
 
     <ion-text>Metodo mostrarMensajeToasty:</ion-text>
-    <ion-button (click)="mostrarMensajeToasty()" [disabled]="true">Lanzar Mensaje Toasty</ion-button>
+    <ion-button (click)="mostrarMensajeToasty()" [disabled]="disabledBtn4">Lanzar Mensaje Toasty</ion-button>
     
     <ion-text>Metodo iniciarTareaLarga:</ion-text>
-    <ion-button (click)="arrancar()" [disabled]="isDisabled || true">Iniciar Barra de Progreso</ion-button>
+    <ion-button (click)="arrancar()" [disabled]="isDisabled || disabledBtn5">Iniciar Barra de Progreso</ion-button>
     
     @if (showMessage && mensaje) {
     <div class="mensaje">{{ mensaje }}</div>
